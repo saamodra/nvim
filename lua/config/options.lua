@@ -5,6 +5,13 @@ vim.opt.relativenumber = false
 vim.g.autoformat = false
 vim.opt.clipboard = "unnamedplus"
 
+local function local_paste()
+  return {
+    vim.fn.getreg('"', 1, true),
+    vim.fn.getregtype('"'),
+  }
+end
+
 if vim.env.TMUX then
   vim.g.clipboard = {
     name = "tmux-osc52-copy",
@@ -13,14 +20,25 @@ if vim.env.TMUX then
       ["*"] = { vim.fn.expand("~/.local/bin/tmux-osc52-copy") },
     },
     paste = {
-      ["+"] = function()
-        return { vim.fn.getreg('"', 1, true), vim.fn.getregtype('"') }
-      end,
-      ["*"] = function()
-        return { vim.fn.getreg('"', 1, true), vim.fn.getregtype('"') }
-      end,
+      ["+"] = local_paste,
+      ["*"] = local_paste,
+    },
+  }
+elseif vim.env.HERDR_ENV then
+  local osc52 = require("vim.ui.clipboard.osc52")
+
+  vim.g.clipboard = {
+    name = "herdr-osc52-copy",
+    copy = {
+      ["+"] = osc52.copy("+"),
+      ["*"] = osc52.copy("*"),
+    },
+    paste = {
+      ["+"] = local_paste,
+      ["*"] = local_paste,
     },
   }
 else
   vim.g.clipboard = "osc52"
 end
+
