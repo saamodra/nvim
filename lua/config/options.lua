@@ -24,7 +24,7 @@ if vim.env.TMUX then
       ["*"] = local_paste,
     },
   }
-elseif vim.env.HERDR_ENV then
+else
   local osc52 = require("vim.ui.clipboard.osc52")
 
   vim.g.clipboard = {
@@ -38,7 +38,5 @@ elseif vim.env.HERDR_ENV then
       ["*"] = local_paste,
     },
   }
-else
-  vim.g.clipboard = "osc52"
 end
 

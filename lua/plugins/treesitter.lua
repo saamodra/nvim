@@ -17,6 +17,7 @@ return {
       "ruby",
       "javascript",
       "json",
+      "slim"
     }
 
     return opts
